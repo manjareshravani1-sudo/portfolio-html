@@ -22,6 +22,7 @@ body {
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.65;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Header & Navigation */
@@ -48,6 +49,7 @@ nav {
   background-color: #351f5e;
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
   gap: 10px;
   padding: 12px 16px;
@@ -72,6 +74,24 @@ nav a:focus-visible {
   transform: translateY(-1px);
 }
 
+/* Dark Mode Toggle Button */
+#theme-toggle {
+  background-color: var(--accent-soft);
+  color: var(--primary-dark);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+#theme-toggle:hover,
+#theme-toggle:focus-visible {
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
 
 main {
   max-width: 980px;
@@ -95,7 +115,6 @@ section h2 {
   padding-bottom: 8px;
 }
 
-
 .about-container {
   display: flex;
   align-items: center;
@@ -111,7 +130,6 @@ section h2 {
   border: 3px solid var(--gold);
   flex-shrink: 0;
 }
-
 
 ul.skills-list {
   list-style: none;
@@ -130,7 +148,6 @@ ul.skills-list li {
   font-weight: 600;
   font-size: 0.95rem;
 }
-
 
 .projects-grid {
   display: grid;
@@ -169,7 +186,6 @@ article.card p {
   color: var(--text-muted);
 }
 
-
 form label {
   display: block;
   margin-top: 12px;
@@ -193,6 +209,13 @@ form textarea:focus {
   border-color: var(--primary);
 }
 
+#email-error {
+  display: block;
+  color: #b91c1c;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
 form button {
   margin-top: 16px;
   background-color: var(--primary);
@@ -212,6 +235,71 @@ form button:focus-visible {
   transform: translateY(-1px);
 }
 
+/* Dark Mode Theme */
+body.dark-mode {
+  background-color: #14111f;
+  color: #f3efff;
+}
+
+body.dark-mode section,
+body.dark-mode article.card {
+  background-color: #211b33;
+  color: #f3efff;
+  border-color: #3a2f5c;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode section h2 {
+  color: #e9dcff;
+  border-bottom-color: #3a2f5c;
+}
+
+body.dark-mode article.card h3 {
+  color: #ffffff;
+}
+
+body.dark-mode article.card p {
+  color: #cfc4e8;
+}
+
+body.dark-mode ul.skills-list li {
+  background-color: #342854;
+  color: #f3efff;
+}
+
+body.dark-mode form input,
+body.dark-mode form textarea {
+  background-color: #181326;
+  color: #f3efff;
+  border-color: #5b498a;
+}
+
+body.dark-mode #theme-toggle {
+  background-color: #d4af37;
+  color: #1c142b;
+}
+
+/* Back to Top Button */
+#back-to-top {
+  display: none;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+}
+
+#back-to-top.show {
+  display: block;
+}
 
 footer {
   background-color: var(--primary-dark);
@@ -220,7 +308,6 @@ footer {
   padding: 18px;
   margin-top: 32px;
 }
-
 
 @media (max-width: 700px) {
   header h1 {
@@ -236,7 +323,8 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  nav a {
+  nav a,
+  #theme-toggle {
     padding: 6px 10px;
     font-size: 0.92rem;
   }
